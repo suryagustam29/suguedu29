@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/auth/google", "destination": "/api/auth/google" },
+    { "source": "/auth/google/callback", "destination": "/api/auth/callback" }
+  ],
+  "functions": {
+    "api/rpc/*.js": {
+      "maxDuration": 60
+    },
+    "api/auth/*.js": {
+      "maxDuration": 30
+    }
+  }
+}
